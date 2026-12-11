@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ButFirstVolleyball — La plataforma de autogestión deportiva exclusiva para jugadores de voleibol. Registra, analiza y mejora tu rendimiento en cancha." />
+  <title>ButFirstVolleyball — Eleva tu mente, eleva tu juego</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =============================================================
+       BUT FIRST, VOLLEYBALL — Landing Page
+       Imágenes esperadas en ./assets/:
+         bfvLogo.png      → logo principal (ya existe en Angular)
+         hero-player.png  → jugadora atacando (uniforme rosa)
+         player-receive.png → jugadora recibiendo (uniforme azul)
+         player-block.png   → jugador en la red (azul/verde #7)
+         player-spike.png   → jugador atacando (USA #4)
+         icons-3d.png       → hoja de íconos 3D
+    ============================================================= */
+
+    /* ── 1. Variables ─────────────────────────────────────────── */
+    :root {
+      --navy:         #1E2B3A;
+      --primary:      #415A80;
+      --mid:          #6A7FA7;
+      --accent:       #FEE589;
+      --accent-dark:  #D4B843;
+      --mint:         #B1E4D3;
+      --mint-dark:    #7DCFB8;
+      --bg:           #F4F6FB;
+      --surface:      #FFFFFF;
+      --border:       #D5D9E6;
+      --text:         #1E2B3A;
+      --muted:        #5D6B84;
+      --shadow:       0 4px 20px rgba(65,90,128,.12);
+      --shadow-lg:    0 12px 40px rgba(65,90,128,.18);
+      --r:            1rem;
+      --r-lg:         1.5rem;
+      --r-xl:         2rem;
+    }
+
+    /* ── 2. Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text); background: var(--surface);
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+
+    /* ── 3. Helpers ───────────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+    section    { padding: 5rem 0; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: .7rem;
+      text-transform: uppercase; letter-spacing: .1em;
+    }
+    .section-label { color: var(--mid); font-family:'Montserrat',sans-serif; font-weight:700; font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; margin-bottom:.6rem; }
+    .section-title { font-family:'Montserrat',sans-serif; font-weight:900; font-size:2.25rem; line-height:1.1; margin-bottom:.9rem; }
+    .section-sub   { font-size:1.05rem; color:var(--muted); max-width:600px; }
+    .s-header      { margin-bottom:3rem; }
+    .s-header.center { text-align:center; }
+    .s-header.center .section-sub { margin:0 auto; }
+
+    /* ── 4. Buttons ───────────────────────────────────────────── */
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: var(--accent); color: var(--navy);
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: .95rem;
+      padding: .9rem 2rem; border-radius: 999px;
+      border: none; transition: all .25s;
+      box-shadow: 0 4px 18px rgba(254,229,137,.45);
+    }
+    .btn-gold:hover   { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(254,229,137,.5); }
+    .btn-gold:active  { transform: translateY(0); }
+
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: transparent; color: #fff;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .95rem;
+      padding: .875rem 2rem; border-radius: 999px;
+      border: 2px solid rgba(255,255,255,.35);
+      transition: all .25s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.7); }
+
+    .btn-navy {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: var(--primary); color: #fff;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .95rem;
+      padding: .9rem 2rem; border-radius: 999px; border: none;
+      transition: all .25s;
+    }
+    .btn-navy:hover { background: var(--navy); transform: translateY(-2px); }
+
+    /* ── 5. Keyframes ─────────────────────────────────────────── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%       { transform: translateY(-12px) rotate(2deg); }
+    }
+    @keyframes spin3d {
+      0%   { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(.95); box-shadow: 0 0 0 0 rgba(254,229,137,.4); }
+      70%  { transform: scale(1);   box-shadow: 0 0 0 14px rgba(254,229,137,0); }
+      100% { transform: scale(.95); box-shadow: 0 0 0 0   rgba(254,229,137,0); }
+    }
+
+    /* Scroll reveal */
+    .reveal, .reveal-l, .reveal-r {
+      opacity: 0; transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal   { transform: translateY(32px); }
+    .reveal-l { transform: translateX(-32px); }
+    .reveal-r { transform: translateX(32px); }
+    .reveal.in, .reveal-l.in, .reveal-r.in { opacity: 1; transform: none; }
+
+    /* Stagger delays */
+    .stagger > *:nth-child(1) { transition-delay: .05s; }
+    .stagger > *:nth-child(2) { transition-delay: .15s; }
+    .stagger > *:nth-child(3) { transition-delay: .25s; }
+    .stagger > *:nth-child(4) { transition-delay: .35s; }
+    .stagger > *:nth-child(5) { transition-delay: .45s; }
+    .stagger > *:nth-child(6) { transition-delay: .55s; }
+
+    /* ── 6. NAVBAR ────────────────────────────────────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 68px;
+      z-index: 200;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .navbar.scrolled { border-bottom-color: var(--border); box-shadow: var(--shadow); }
+    .nav-inner {
+      height: 100%; max-width: 1180px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo img { height: 40px; width: auto; }
+    .nav-logo-fallback {
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: 1.1rem; color: var(--primary);
+      display: none;
+    }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: .85rem;
+      color: var(--muted); transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary); color: #fff !important;
+      padding: .5rem 1.3rem; border-radius: 999px;
+      font-weight: 700 !important; transition: background .2s, transform .15s !important;
+    }
+    .nav-cta:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; padding: .5rem; border-radius: .5rem;
+    }
+    .hamburger span { display:block; width:22px; height:2px; background:var(--primary); border-radius:2px; transition:all .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-drawer {
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem; flex-direction: column; gap: 1rem;
+      box-shadow: var(--shadow-lg); z-index: 199;
+    }
+    .nav-drawer.open { display: flex; }
+    .nav-drawer a {
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .9rem;
+      color: var(--text); padding: .5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-drawer .drawer-cta {
+      background: var(--primary); color: #fff;
+      text-align: center; padding: .875rem; border-radius: var(--r);
+      margin-top: .25rem; border: none; font-weight: 700;
+    }
+
+    /* ── 7. HERO ──────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh; padding-top: 68px;
+      background: linear-gradient(140deg, var(--navy) 0%, #2e4468 50%, var(--primary) 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    /* court grid overlay */
+    #hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .04;
+      background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .hero-blobs { position: absolute; inset: 0; pointer-events: none; }
+    .hero-blobs span {
+      position: absolute; border-radius: 50%; filter: blur(80px);
+    }
+    .hero-blobs .b1 { width:500px;height:500px;background:rgba(254,229,137,.1);top:-100px;right:-120px; }
+    .hero-blobs .b2 { width:380px;height:380px;background:rgba(177,228,211,.08);bottom:-80px;left:-80px; }
+    .hero-blobs .b3 { width:200px;height:200px;background:rgba(106,127,167,.12);top:40%;left:40%; }
+
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+      padding: 4rem 0;
+      width: 100%;
+    }
+
+    /* Left */
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(254,229,137,.15);
+      border: 1px solid rgba(254,229,137,.3);
+      color: var(--accent);
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      padding: .35rem .9rem; border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-h1 {
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: 3.6rem; color: #fff; line-height: 1.05;
+      margin-bottom: 1.25rem;
+      animation: fadeUp .6s .1s ease both;
+    }
+    .hero-h1 em { color: var(--accent); font-style: normal; }
+    .hero-desc {
+      font-size: 1.05rem; color: rgba(255,255,255,.72);
+      max-width: 480px; line-height: 1.75;
+      margin-bottom: 2rem;
+      animation: fadeUp .6s .2s ease both;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 2.75rem;
+      animation: fadeUp .6s .3s ease both;
+    }
+    .hero-kpis {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      animation: fadeUp .6s .4s ease both;
+    }
+    .hero-kpi-num  { font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.75rem; color:var(--accent); line-height:1; }
+    .hero-kpi-lbl  { font-size:.72rem; font-weight:600; color:rgba(255,255,255,.45); text-transform:uppercase; letter-spacing:.07em; margin-top:.2rem; }
+
+    /* Right: player */
+    .hero-visual {
+      position: relative;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .hero-glow {
+      position: absolute; width: 380px; height: 380px;
+      border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(254,229,137,.14) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
+    .hero-player {
+      position: relative; z-index: 2;
+    }
+    .hero-player img {
+      height: 560px; width: auto; object-fit: contain;
+      animation: float 4.5s ease-in-out infinite;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,.45));
+    }
+
+    /* floating pill badges */
+    .fi {
+      position: absolute; z-index: 3;
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: .875rem;
+      padding: .6rem 1rem;
+      display: flex; align-items: center; gap: .5rem;
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: .75rem; color: #fff;
+      white-space: nowrap;
+    }
+    .fi .emo { font-size: 1.25rem; }
+    .fi-tl { top: 6%;  left: -8%;  animation: floatSlow 3.8s ease-in-out infinite; }
+    .fi-tr { top: 28%; right: -6%; animation: floatSlow 4.5s ease-in-out infinite .6s; }
+    .fi-bl { bottom: 30%; left: -5%; animation: floatSlow 4s ease-in-out infinite 1.2s; }
+    .fi-br { bottom: 10%; right: -5%; animation: floatSlow 3.5s ease-in-out infinite .3s; }
+
+    /* 3D icon decorations floating */
+    .icon3d {
+      position: absolute; z-index: 3;
+      width: 56px; height: 56px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: .875rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .icon3d-a { top: 12%; left: 6%;  animation-delay: 0s; }
+    .icon3d-b { top: 55%; left: 2%;  animation-delay: 1.5s; }
+    .icon3d-c { top: 5%;  right: 3%; animation-delay: .8s; }
+
+    /* ── 8. PROBLEMA ──────────────────────────────────────────── */
+    #problema { background: var(--bg); }
+    .problem-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem;
+    }
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 2rem; position: relative; overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .problem-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--mid));
+    }
+    .problem-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .pc-num {
+      position: absolute; top: 1rem; right: 1.5rem;
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: 3.5rem; color: var(--border); line-height: 1;
+    }
+    .pc-icon {
+      width: 52px; height: 52px; border-radius: var(--r);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.25rem;
+    }
+    .pc-icon.blue  { background: rgba(65,90,128,.1); color: var(--primary); }
+    .pc-icon.gold  { background: rgba(212,184,67,.15); color: var(--accent-dark); }
+    .pc-icon.mint  { background: rgba(125,207,184,.18); color: var(--mint-dark); }
+    .problem-card h3 {
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: 1.05rem; color: var(--text); margin-bottom: .65rem;
+    }
+    .problem-card p { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── 9. CÓMO FUNCIONA ─────────────────────────────────────── */
+    #como-funciona { background: var(--surface); }
+    .howto-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .actions-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: .875rem; margin: 1.75rem 0;
+    }
+    .ac {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--r); padding: 1rem;
+      text-align: center;
+      transition: all .25s; cursor: default;
+    }
+    .ac:hover {
+      border-color: var(--primary); background: var(--surface);
+      transform: translateY(-3px); box-shadow: var(--shadow);
+    }
+    .ac-icon {
+      width: 42px; height: 42px; border-radius: .7rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto .5rem; font-size: 1.05rem; color: #fff;
+    }
+    .ac-lbl { font-family:'Montserrat',sans-serif; font-weight:800; font-size:.75rem; color:var(--text); }
+
+    /* mock dashboard */
+    .mock {
+      background: linear-gradient(140deg, var(--navy) 0%, var(--primary) 100%);
+      border-radius: var(--r-xl); padding: 1.75rem;
+      box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+    }
+    .mock::before {
+      content: ''; position: absolute;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(254,229,137,.07);
+      top: -60px; right: -60px; pointer-events: none;
+    }
+    .mock-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .mock-top h4 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:.9rem; color:#fff; }
+    .mock-chip {
+      background: var(--accent); color: var(--navy);
+      font-family:'Montserrat',sans-serif; font-weight:800; font-size:.7rem;
+      padding: .2rem .7rem; border-radius: 999px;
+    }
+    .mock-kpis {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem;
+      margin-bottom: 1.25rem;
+    }
+    .mk { background: rgba(255,255,255,.07); border-radius: .75rem; padding: .75rem; text-align: center; }
+    .mk-val { font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.35rem; color:var(--accent); }
+    .mk-lbl { font-size:.6rem; color:rgba(255,255,255,.45); font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-top:.1rem; }
+    .mock-bars { display: flex; flex-direction: column; gap: .6rem; }
+    .mb-row { display: flex; align-items: center; gap: .75rem; }
+    .mb-lbl { font-size:.7rem; color:rgba(255,255,255,.5); font-weight:600; width:65px; flex-shrink:0; }
+    .mb-track { flex:1; height:8px; background:rgba(255,255,255,.1); border-radius:4px; overflow:hidden; }
+    .mb-fill  { height:100%; border-radius:4px; transition: width 1.2s ease; }
+    .mb-pct   { font-family:'Montserrat',sans-serif; font-weight:800; font-size:.7rem; color:#fff; width:30px; }
+
+    /* right: player image */
+    .howto-img { position: relative; }
+    .howto-img img {
+      width: 100%; height: 520px;
+      object-fit: cover; object-position: center top;
+      border-radius: var(--r-xl); box-shadow: var(--shadow-lg);
+      animation: float 5s ease-in-out infinite;
+    }
+    .howto-float {
+      position: absolute; bottom: 1.5rem; left: -2rem;
+      background: var(--surface); border-radius: var(--r);
+      padding: .875rem 1.1rem; box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: .75rem;
+      animation: floatSlow 4s ease-in-out infinite .5s;
+    }
+    .howto-float-ic {
+      width: 38px; height: 38px; border-radius: .6rem;
+      background: rgba(65,90,128,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--primary);
+    }
+    .howto-float p  { font-family:'Montserrat',sans-serif; font-weight:800; font-size:.82rem; color:var(--text); }
+    .howto-float span{ font-size:.7rem; color:var(--muted); }
+
+    /* ── 10. CARACTERÍSTICAS ──────────────────────────────────── */
+    #caracteristicas { background: var(--bg); }
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 1.5rem;
+    }
+    .feat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 2rem;
+      display: flex; gap: 1.25rem;
+      box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s;
+    }
+    .feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .feat-ic {
+      width: 52px; height: 52px; flex-shrink: 0;
+      border-radius: var(--r); display: flex;
+      align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .feat-card h3 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1rem; color:var(--text); margin-bottom:.45rem; }
+    .feat-card p  { font-size:.88rem; color:var(--muted); line-height:1.65; }
+
+    /* ── 11. PARA QUIÉN ───────────────────────────────────────── */
+    #para-quien {
+      background: linear-gradient(140deg, var(--navy) 0%, var(--primary) 100%);
+      position: relative; overflow: hidden;
+    }
+    #para-quien::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .pq-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; position: relative; z-index: 2;
+    }
+    .pq-label  { color: var(--mint); }
+    .pq-title  { color: #fff; }
+    .pq-sub    { color: rgba(255,255,255,.6); }
+    .pq-tags   { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0; }
+    .pq-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+      color: #fff; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.75rem;
+      padding: .35rem .85rem; border-radius: 999px;
+    }
+    .pq-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:.875rem; }
+    .pq-stat {
+      background: rgba(255,255,255,.08); border-radius: var(--r);
+      padding: 1.1rem; text-align: center;
+    }
+    .pq-stat-n { font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.75rem; color:var(--accent); }
+    .pq-stat-l { font-size:.68rem; color:rgba(255,255,255,.45); font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-top:.2rem; }
+    /* player image */
+    .pq-img-wrap { position: relative; }
+    .pq-img {
+      width: 100%; height: 500px;
+      object-fit: cover; object-position: center top;
+      border-radius: var(--r-xl); box-shadow: var(--shadow-lg);
+      animation: float 5.5s ease-in-out infinite;
+    }
+    .pq-badge {
+      position: absolute; top: 2rem; right: -1.5rem;
+      background: var(--accent); border-radius: var(--r);
+      padding: 1rem 1.25rem; text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: floatSlow 3.5s ease-in-out infinite 1s;
+    }
+    .pq-badge .b-num { font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.75rem; color:var(--navy); line-height:1; }
+    .pq-badge .b-lbl { font-size:.7rem; font-weight:700; color:var(--primary); }
+
+    /* ── 12. TESTIMONIOS ──────────────────────────────────────── */
+    #testimonios { background: var(--surface); }
+    .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .test-card {
+      background: var(--bg); border:1px solid var(--border);
+      border-radius: var(--r-lg); padding: 2rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .test-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .test-q { font-size:2.75rem; font-weight:900; color:var(--accent-dark); line-height:1; margin-bottom:.4rem; font-family:Georgia,serif; }
+    .test-text { font-size:.92rem; color:var(--muted); line-height:1.75; font-style:italic; margin-bottom:1.5rem; }
+    .test-author { display:flex; align-items:center; gap:.75rem; }
+    .test-av {
+      width:42px; height:42px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size:1rem; color:#fff; flex-shrink:0;
+    }
+    .test-name { font-family:'Montserrat',sans-serif; font-weight:800; font-size:.88rem; color:var(--text); }
+    .test-pos  { font-size:.72rem; color:var(--muted); margin-top:.1rem; }
+    .test-stars{ color:var(--accent-dark); font-size:.8rem; margin-top:.2rem; }
+
+    /* ── 13. CTA FINAL ────────────────────────────────────────── */
+    #cta {
+      background: linear-gradient(140deg, var(--navy) 0%, #2e4468 60%, var(--primary) 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #cta .section-title { color: #fff; }
+    #cta .section-sub   { color: rgba(255,255,255,.65); margin: 0 auto 2rem; }
+    .cta-player {
+      position: absolute; bottom: 0; right: 4%;
+      height: 88%; pointer-events: none;
+    }
+    .cta-player img {
+      height: 100%; width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,.5));
+      opacity: .18;
+    }
+    .cta-promise {
+      margin-top: 1.25rem;
+      font-size: .82rem; color: rgba(255,255,255,.4);
+    }
+    .cta-promise i { color: var(--mint); margin-right: .3rem; }
+    .cta-inner { position: relative; z-index: 2; }
+
+    /* ── 14. FOOTER ───────────────────────────────────────────── */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.55);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 2.5rem;
+    }
+    .footer-logo img { height: 36px; margin-bottom: .75rem; }
+    .footer-tagline { font-style:italic; font-size:.85rem; color:rgba(255,255,255,.35); margin-bottom:.875rem; }
+    .footer-desc    { font-size:.83rem; line-height:1.7; }
+    .footer-col h4  {
+      font-family:'Montserrat',sans-serif; font-weight:800;
+      font-size:.72rem; text-transform:uppercase; letter-spacing:.1em;
+      color:rgba(255,255,255,.3); margin-bottom:.875rem;
+    }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .footer-links a { font-size:.83rem; color:rgba(255,255,255,.45); transition:color .2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .75rem; font-size: .8rem;
+    }
+    .footer-bottom a { color: var(--accent); font-weight: 700; }
+
+    /* ── 15. MODAL ────────────────────────────────────────────── */
+    .overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(30,43,58,.8); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--surface); border-radius: var(--r-xl);
+      padding: 2.5rem; width: 100%; max-width: 460px;
+      position: relative;
+      transform: scale(.95) translateY(12px);
+      transition: transform .3s;
+      box-shadow: 0 24px 60px rgba(0,0,0,.3);
+    }
+    .overlay.open .modal { transform: scale(1) translateY(0); }
+    .modal-x {
+      position: absolute; top: 1.1rem; right: 1.1rem;
+      background: var(--bg); border: none; width: 30px; height: 30px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--muted); transition: background .2s;
+    }
+    .modal-x:hover { background: var(--border); }
+    .modal h2 { font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.45rem; margin-bottom:.35rem; }
+    .modal .modal-sub { font-size:.88rem; color:var(--muted); margin-bottom:1.75rem; }
+    .f-group { margin-bottom: 1rem; }
+    .f-label {
+      display:block; font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:.68rem; text-transform:uppercase; letter-spacing:.08em;
+      color:var(--muted); margin-bottom:.35rem;
+    }
+    .f-input {
+      width:100%; padding:.8rem 1rem;
+      border: 1.5px solid var(--border); border-radius: .875rem;
+      font-family:'Inter',sans-serif; font-size:.9rem; color:var(--text);
+      background: var(--bg); outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .f-input:focus { border-color:var(--primary); background:#fff; box-shadow:0 0 0 3px rgba(65,90,128,.12); }
+    .f-submit {
+      width:100%; padding: 1rem;
+      background: var(--accent); color: var(--navy);
+      font-family:'Montserrat',sans-serif; font-weight:800; font-size:1rem;
+      border:none; border-radius:999px; cursor:pointer; margin-top:.5rem;
+      transition: background .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .f-submit:hover { background:var(--accent-dark); transform:translateY(-1px); }
+    .modal-ok { display:none; text-align:center; padding:1rem 0; }
+    .modal-ok.show { display: block; }
+    .ok-circle {
+      width:70px; height:70px; border-radius:50%;
+      background:rgba(34,197,94,.1);
+      display:flex; align-items:center; justify-content:center;
+      font-size:2rem; color:#22c55e; margin:0 auto 1.25rem;
+      animation: pulse-ring 1.5s ease infinite;
+    }
+    .ok-title { font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.3rem; margin-bottom:.5rem; }
+    .ok-sub   { font-size:.88rem; color:var(--muted); margin-bottom:1.5rem; }
+
+    /* ── 16. RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 1023px) {
+      .hero-h1    { font-size: 2.9rem; }
+      .hero-player img { height: 460px; }
+      .section-title  { font-size: 1.9rem; }
+      .footer-grid    { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      section { padding: 3.5rem 0; }
+
+      /* Navbar */
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+
+      /* Hero */
+      .hero-grid  { grid-template-columns: 1fr; text-align: center; padding: 2.5rem 0; }
+      .hero-desc  { margin: 0 auto 2rem; }
+      .hero-actions { justify-content: center; }
+      .hero-kpis  { justify-content: center; }
+      .hero-visual{ order: -1; margin-bottom: 1rem; }
+      .hero-player img { height: 320px; }
+      .hero-h1    { font-size: 2.25rem; }
+      .fi         { display: none; }
+      .icon3d     { display: none; }
+
+      /* Sections */
+      .problem-grid { grid-template-columns: 1fr; }
+      .howto-grid   { grid-template-columns: 1fr; }
+      .howto-img    { display: none; }
+      .actions-grid { grid-template-columns: repeat(2,1fr); }
+      .feat-grid    { grid-template-columns: 1fr; }
+      .pq-grid      { grid-template-columns: 1fr; }
+      .pq-img-wrap  { display: none; }
+      .test-grid    { grid-template-columns: 1fr; }
+      .footer-grid  { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom{ flex-direction: column; text-align: center; }
+      .cta-player   { display: none; }
+      .section-title{ font-size: 1.75rem; }
+    }
+
+    @media (max-width: 479px) {
+      .hero-h1      { font-size: 1.9rem; }
+      .hero-actions { flex-direction: column; }
+      .btn-gold, .btn-outline-white { width: 100%; justify-content: center; }
+      .actions-grid { grid-template-columns: repeat(3,1fr); }
+      .modal        { padding: 1.75rem; }
+      .pq-stats     { grid-template-columns: repeat(3,1fr); }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <img src="assets/bfvLogo.png" alt="ButFirstVolleyball"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span class="nav-logo-fallback">But First, Volleyball 🏐</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+      <li><a href="#caracteristicas">Características</a></li>
+      <li><a href="#testimonios">Testimonios</a></li>
+      <li><a href="#cta" class="nav-cta" onclick="openModal(); return false;">Regístrate gratis</a></li>
+    </ul>
+
+    <button class="hamburger" id="ham" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="drawer">
+  <a href="#hero"            onclick="closeDrawer()">Inicio</a>
+  <a href="#como-funciona"   onclick="closeDrawer()">¿Cómo funciona?</a>
+  <a href="#caracteristicas" onclick="closeDrawer()">Características</a>
+  <a href="#testimonios"     onclick="closeDrawer()">Testimonios</a>
+  <button class="drawer-cta" onclick="closeDrawer(); openModal();">
+    <i class="fa-solid fa-rocket"></i> Regístrate gratis
+  </button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-blobs">
+    <span class="b1"></span>
+    <span class="b2"></span>
+    <span class="b3"></span>
+  </div>
+
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- LEFT ── texto -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-volleyball"></i>
+          Plataforma exclusiva de voleibol · Bogotá, Colombia
+        </div>
+
+        <h1 class="hero-h1">
+          Eleva tu <em>mente</em>,<br>eleva tu <em>juego</em>
+        </h1>
+
+        <p class="hero-desc">
+          La única plataforma de autogestión diseñada <strong style="color:#fff;">exclusivamente para voleibol</strong>.
+          Registra tus 6 acciones técnicas, mide tu efectividad real y cumple tus metas de rendimiento.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-gold" onclick="openModal()">
+            <i class="fa-solid fa-rocket"></i>
+            Regístrate gratis
+          </button>
+          <a href="#como-funciona" class="btn-outline-white">
+            <i class="fa-solid fa-circle-play"></i>
+            Saber más
+          </a>
+        </div>
+
+        <div class="hero-kpis">
+          <div>
+            <div class="hero-kpi-num">6</div>
+            <div class="hero-kpi-lbl">Acciones técnicas</div>
+          </div>
+          <div>
+            <div class="hero-kpi-num">100%</div>
+            <div class="hero-kpi-lbl">Datos objetivos</div>
+          </div>
+          <div>
+            <div class="hero-kpi-num">Gratis</div>
+            <div class="hero-kpi-lbl">Para empezar</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT ── imagen animada -->
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+
+        <!-- Floating 3D icon decorations -->
+        <div class="icon3d icon3d-a">⏱️</div>
+        <div class="icon3d icon3d-b">🏆</div>
+        <div class="icon3d icon3d-c">🧠</div>
+
+        <!-- Pill badges -->
+        <div class="fi fi-tl"><span class="emo">📊</span>78% Efectividad</div>
+        <div class="fi fi-tr"><span class="emo">🎯</span>Meta cumplida</div>
+        <div class="fi fi-bl"><span class="emo">⚡</span>Sesión registrada</div>
+        <div class="fi fi-br"><span class="emo">🏅</span>Récord personal</div>
+
+        <div class="hero-player">
+          <!--
+            Guarda la imagen de la jugadora atacando (uniforme rosa) como:
+            landing/assets/hero-player.png
+          -->
+          <img src="assets/hero-player.png" alt="Jugadora de voleibol atacando"
+               onerror="this.style.cssText='height:400px;width:280px;object-fit:contain;opacity:.15;filter:none;'">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROBLEMA
+════════════════════════════════════════════════════════════ -->
+<section id="problema">
+  <div class="container">
+    <div class="s-header center reveal">
+      <p class="section-label">El problema</p>
+      <h2 class="section-title">El problema que enfrentan los jugadores de voleibol</h2>
+      <p class="section-sub">
+        Millones de jugadores entrenan sin datos reales. ButFirstVolleyball lo cambia.
+      </p>
+    </div>
+
+    <div class="problem-grid stagger">
+      <div class="problem-card reveal">
+        <span class="pc-num">01</span>
+        <div class="pc-icon blue"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Sin datos reales</h3>
+        <p>Los jugadores no conocen su porcentaje de efectividad real por acción técnica. Entrenan
+           por intuición, no por evidencia. ButFirstVolleyball te da números concretos de cada saque,
+           recepción y ataque.</p>
+      </div>
+
+      <div class="problem-card reveal">
+        <span class="pc-num">02</span>
+        <div class="pc-icon gold"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>Metas sin validación</h3>
+        <p>Los objetivos de rendimiento quedan en el papel. No hay forma de saber si mejoraste
+           un 10% en recepción este mes. Nuestra plataforma calcula automáticamente si cumpliste
+           tu meta de efectividad.</p>
+      </div>
+
+      <div class="problem-card reveal">
+        <span class="pc-num">03</span>
+        <div class="pc-icon mint"><i class="fa-solid fa-futbol"></i></div>
+        <h3>Herramientas genéricas</h3>
+        <p>Las apps deportivas existentes están diseñadas para fútbol o fitness. Ninguna contempla
+           las 6 acciones técnicas exclusivas del voleibol: saque, recepción, bloqueo, ataque,
+           colocada y defensa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CÓMO FUNCIONA
+════════════════════════════════════════════════════════════ -->
+<section id="como-funciona">
+  <div class="container">
+    <div class="howto-grid">
+
+      <!-- LEFT: content -->
+      <div>
+        <div class="s-header reveal-l">
+          <p class="section-label">Cómo funciona</p>
+          <h2 class="section-title">ButFirstVolleyball te da el control de tu rendimiento</h2>
+          <p class="section-sub">
+            Registra tus 6 acciones técnicas después de cada sesión. La plataforma calcula tu
+            efectividad y te muestra tu evolución en el tiempo.
+          </p>
+        </div>
+
+        <div class="actions-grid stagger reveal-l">
+          <div class="ac">
+            <div class="ac-icon" style="background:#415A80;"><i class="fa-solid fa-hand-fist"></i></div>
+            <div class="ac-lbl">Saque</div>
+          </div>
+          <div class="ac">
+            <div class="ac-icon" style="background:#6A7FA7;"><i class="fa-solid fa-hands"></i></div>
+            <div class="ac-lbl">Recepción</div>
+          </div>
+          <div class="ac">
+            <div class="ac-icon" style="background:#7DCFB8;color:#1E2B3A"><i class="fa-solid fa-shield-halved" style="color:#1E2B3A"></i></div>
+            <div class="ac-lbl">Bloqueo</div>
+          </div>
+          <div class="ac">
+            <div class="ac-icon" style="background:#D4B843;"><i class="fa-solid fa-bolt"></i></div>
+            <div class="ac-lbl">Ataque</div>
+          </div>
+          <div class="ac">
+            <div class="ac-icon" style="background:#2a3d5a;"><i class="fa-solid fa-person-running"></i></div>
+            <div class="ac-lbl">Defensa</div>
+          </div>
+          <div class="ac">
+            <div class="ac-icon" style="background:#B1E4D3;"><i class="fa-solid fa-arrow-up" style="color:#1E2B3A"></i></div>
+            <div class="ac-lbl">Colocada</div>
+          </div>
+        </div>
+
+        <!-- Mock dashboard -->
+        <div class="mock reveal-l">
+          <div class="mock-top">
+            <h4>📊 Mi sesión de hoy</h4>
+            <span class="mock-chip">78% efectividad</span>
+          </div>
+          <div class="mock-kpis">
+            <div class="mk"><div class="mk-val">42</div><div class="mk-lbl">Acciones</div></div>
+            <div class="mk"><div class="mk-val">33</div><div class="mk-lbl">Efectivas</div></div>
+            <div class="mk"><div class="mk-val">85 min</div><div class="mk-lbl">Duración</div></div>
+          </div>
+          <div class="mock-bars">
+            <div class="mb-row">
+              <span class="mb-lbl">Saque</span>
+              <div class="mb-track"><div class="mb-fill" style="width:82%;background:#FEE589;"></div></div>
+              <span class="mb-pct">82%</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">Ataque</span>
+              <div class="mb-track"><div class="mb-fill" style="width:75%;background:#7DCFB8;"></div></div>
+              <span class="mb-pct">75%</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">Recepción</span>
+              <div class="mb-track"><div class="mb-fill" style="width:68%;background:#6A7FA7;"></div></div>
+              <span class="mb-pct">68%</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">Bloqueo</span>
+              <div class="mb-track"><div class="mb-fill" style="width:71%;background:#D4B843;"></div></div>
+              <span class="mb-pct">71%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: jugadora recibiendo -->
+      <div class="howto-img reveal-r">
+        <!--
+          Guarda la imagen de la jugadora recibiendo (uniforme azul) como:
+          landing/assets/player-receive.png
+        -->
+        <img src="assets/player-receive.png" alt="Jugadora de voleibol recibiendo"
+             onerror="this.closest('.howto-img').style.display='none'">
+
+        <div class="howto-float">
+          <div class="howto-float-ic"><i class="fa-solid fa-circle-check"></i></div>
+          <div>
+            <p>Meta cumplida ✓</p>
+            <span>Recepción: 80% efectividad</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CARACTERÍSTICAS
+════════════════════════════════════════════════════════════ -->
+<section id="caracteristicas">
+  <div class="container">
+    <div class="s-header center reveal">
+      <p class="section-label">Características</p>
+      <h2 class="section-title">Todo lo que necesitas para mejorar</h2>
+      <p class="section-sub">
+        Diseñado pensando en los jugadores de voleibol, no adaptado de otra disciplina.
+      </p>
+    </div>
+
+    <div class="feat-grid stagger">
+      <div class="feat-card reveal">
+        <div class="feat-ic" style="background:rgba(65,90,128,.1);">
+          <i class="fa-solid fa-bolt-lightning" style="color:#415A80;"></i>
+        </div>
+        <div>
+          <h3>Registro rápido</h3>
+          <p>Ingresa tus acciones técnicas en menos de 2 minutos. 6 categorías exclusivas del
+             voleibol con total y efectivas por sesión. Sin complicaciones.</p>
+        </div>
+      </div>
+
+      <div class="feat-card reveal">
+        <div class="feat-ic" style="background:rgba(125,207,184,.2);">
+          <i class="fa-solid fa-chart-line" style="color:#7DCFB8;"></i>
+        </div>
+        <div>
+          <h3>Gráficos de evolución</h3>
+          <p>Visualiza tu progreso semana a semana con gráficos claros. Identifica en qué acción
+             técnica tienes mayor potencial de mejora esta temporada.</p>
+        </div>
+      </div>
+
+      <div class="feat-card reveal">
+        <div class="feat-ic" style="background:rgba(212,184,67,.15);">
+          <i class="fa-solid fa-bullseye" style="color:#D4B843;"></i>
+        </div>
+        <div>
+          <h3>Validación de metas</h3>
+          <p>Define tu objetivo (ej: 80% de efectividad en saque) y la plataforma calcula
+             automáticamente si lo cumpliste. Feedback objetivo cada semana.</p>
+        </div>
+      </div>
+
+      <div class="feat-card reveal">
+        <div class="feat-ic" style="background:rgba(65,90,128,.08);">
+          <i class="fa-solid fa-cloud" style="color:#6A7FA7;"></i>
+        </div>
+        <div>
+          <h3>Respaldo en la nube</h3>
+          <p>Tus datos siempre seguros y disponibles. Accede desde cualquier dispositivo y nunca
+             pierdas el historial de tu rendimiento. Cero riesgo de pérdida.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PARA QUIÉN ES
+════════════════════════════════════════════════════════════ -->
+<section id="para-quien">
+  <div class="container">
+    <div class="pq-grid">
+
+      <!-- LEFT: contenido -->
+      <div class="reveal-l">
+        <p class="section-label pq-label">Para quién es</p>
+        <h2 class="section-title pq-title">Hecho para jugadores como tú</h2>
+        <p class="section-sub pq-sub">
+          ButFirstVolleyball está diseñado para jugadores que quieren mejorar con datos,
+          no con suposiciones.
+        </p>
+
+        <div class="pq-tags">
+          <span class="pq-tag"><i class="fa-solid fa-graduation-cap"></i> Universitarios</span>
+          <span class="pq-tag"><i class="fa-solid fa-star"></i> Semiprofesionales</span>
+          <span class="pq-tag"><i class="fa-solid fa-heart"></i> Aficionados</span>
+          <span class="pq-tag"><i class="fa-solid fa-calendar"></i> 15–30 años</span>
+          <span class="pq-tag"><i class="fa-solid fa-location-dot"></i> Bogotá, Colombia</span>
+        </div>
+
+        <div class="pq-stats">
+          <div class="pq-stat">
+            <div class="pq-stat-n">6</div>
+            <div class="pq-stat-l">Acciones</div>
+          </div>
+          <div class="pq-stat">
+            <div class="pq-stat-n">∞</div>
+            <div class="pq-stat-l">Sesiones</div>
+          </div>
+          <div class="pq-stat">
+            <div class="pq-stat-n">0$</div>
+            <div class="pq-stat-l">Gratis</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <button class="btn-gold" onclick="openModal()">
+            <i class="fa-solid fa-rocket"></i>
+            Quiero empezar gratis
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: jugador en la red -->
+      <div class="pq-img-wrap reveal-r">
+        <!--
+          Guarda la imagen del jugador en la red (uniforme azul/verde #7) como:
+          landing/assets/player-block.png
+        -->
+        <img src="assets/player-block.png" alt="Jugador de voleibol bloqueando" class="pq-img"
+             onerror="this.closest('.pq-img-wrap').style.display='none'">
+
+        <div class="pq-badge">
+          <div class="b-num">🏐</div>
+          <div class="b-num" style="font-size:1.2rem;">Bogotá</div>
+          <div class="b-lbl">Colombia</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     TESTIMONIOS
+════════════════════════════════════════════════════════════ -->
+<section id="testimonios">
+  <div class="container">
+    <div class="s-header center reveal">
+      <p class="section-label">Testimonios</p>
+      <h2 class="section-title">Lo que dicen nuestros jugadores</h2>
+      <p class="section-sub">Jugadores reales, resultados reales.</p>
+    </div>
+
+    <div class="test-grid stagger">
+      <div class="test-card reveal">
+        <div class="test-q">"</div>
+        <p class="test-text">
+          Finalmente puedo ver mis estadísticas reales, no solo lo que el entrenador dice.
+          Ahora sé exactamente en qué sesiones mi saque estuvo por encima del 80% y en cuáles
+          debo mejorar.
+        </p>
+        <div class="test-author">
+          <div class="test-av" style="background:#415A80;">V</div>
+          <div>
+            <p class="test-name">Valentina R.</p>
+            <p class="test-pos">Punta · Club Universitario</p>
+            <p class="test-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card reveal">
+        <div class="test-q">"</div>
+        <p class="test-text">
+          La función de metas me motiva a mejorar cada día. Me propuse llegar al 75% de
+          efectividad en bloqueo y pude ver semana a semana cómo me acercaba. ¡Lo logré en 6 semanas!
+        </p>
+        <div class="test-author">
+          <div class="test-av" style="background:#D4B843;color:#1E2B3A;">V</div>
+          <div>
+            <p class="test-name">Valentín M.</p>
+            <p class="test-pos">Central · Selección Universitaria</p>
+            <p class="test-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card reveal">
+        <div class="test-q">"</div>
+        <p class="test-text">
+          Es la única plataforma diseñada exclusivamente para voleibol. Como líbero, por fin
+          tengo métricas específicas de recepción y defensa. Ninguna otra app entiende nuestro
+          deporte así.
+        </p>
+        <div class="test-author">
+          <div class="test-av" style="background:#7DCFB8;color:#1E2B3A;">G</div>
+          <div>
+            <p class="test-name">Gabriela S.</p>
+            <p class="test-pos">Líbero · Club Semiprofesional</p>
+            <p class="test-stars">★★★★★</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CTA FINAL
+════════════════════════════════════════════════════════════ -->
+<section id="cta">
+  <!-- Jugador de fondo (decoración) -->
+  <div class="cta-player">
+    <!--
+      Guarda la imagen del jugador USA atacando (uniforme azul marino #4) como:
+      landing/assets/player-spike.png
+    -->
+    <img src="assets/player-spike.png" alt=""
+         onerror="this.closest('.cta-player').style.display='none'">
+  </div>
+
+  <div class="container cta-inner">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label" style="color:var(--mint);">Empieza ahora</p>
+      <h2 class="section-title" style="color:#fff;">
+        Empieza a elevar tu juego hoy
+      </h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.65);margin:0 auto 2rem;">
+        Regístrate gratis y conoce tus estadísticas reales de voleibol.<br>
+        Sin compromiso, sin tarjeta de crédito.
+      </p>
+      <button class="btn-gold" onclick="openModal()" style="font-size:1rem;padding:1rem 2.5rem;">
+        <i class="fa-solid fa-rocket"></i>
+        Regístrate ahora — Es gratis
+      </button>
+      <p class="cta-promise">
+        <i class="fa-solid fa-shield-halved"></i>
+        Versión gratuita disponible · Sin compromiso · Tus datos seguros
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="assets/bfvLogo.png" alt="ButFirstVolleyball"
+               onerror="this.style.display='none'">
+        </div>
+        <p class="footer-tagline">"Eleva tu mente, eleva tu juego"</p>
+        <p class="footer-desc">
+          Plataforma de autogestión deportiva exclusiva para jugadores de voleibol.
+          Registra, analiza y mejora tu rendimiento técnico con datos objetivos.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul class="footer-links">
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+          <li><a href="#caracteristicas">Características</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Términos de uso</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <a href="#hero">ButFirstVolleyball</a>. Todos los derechos reservados.</p>
+      <p>Creado con ❤️ por
+        <a href="#">Saritha González Moreno</a> &amp;
+        <a href="#">Juan David Bello Aguilar</a>
+      </p>
+      <p>📍 Bogotá, Colombia</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL DE REGISTRO
+════════════════════════════════════════════════════════════ -->
+<div class="overlay" id="overlay" onclick="closeOnBg(event)">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()" aria-label="Cerrar">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <!-- Formulario -->
+    <div id="mForm">
+      <h2>¡Únete gratis! 🏐</h2>
+      <p class="modal-sub">Crea tu cuenta y empieza a medir tu rendimiento en cancha hoy mismo.</p>
+
+      <form onsubmit="handleReg(event)" novalidate>
+        <div class="f-group">
+          <label class="f-label">Nombre completo</label>
+          <input type="text" class="f-input" placeholder="Tu nombre completo" required>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Correo electrónico</label>
+          <input type="email" class="f-input" placeholder="tu@correo.com" required>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Posición en cancha</label>
+          <select class="f-input" required>
+            <option value="" disabled selected>Selecciona tu posición</option>
+            <option>Armador/a</option>
+            <option>Central</option>
+            <option>Punta</option>
+            <option>Opuesto/a</option>
+            <option>Líbero</option>
+          </select>
+        </div>
+        <button type="submit" class="f-submit" id="fBtn">
+          <i class="fa-solid fa-rocket"></i>
+          Registrarse ahora
+        </button>
+      </form>
+    </div>
+
+    <!-- Estado de éxito -->
+    <div class="modal-ok" id="mOk">
+      <div class="ok-circle">✓</div>
+      <p class="ok-title">¡Registro exitoso! 🎉</p>
+      <p class="ok-sub">
+        Pronto recibirás noticias sobre el lanzamiento de ButFirstVolleyball.<br>
+        ¡Bienvenido/a al equipo!
+      </p>
+      <button class="btn-navy" onclick="closeModal()" style="width:100%;justify-content:center;">
+        <i class="fa-solid fa-check"></i> Entendido
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════════ -->
+<script>
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  /* ── Mobile drawer ── */
+  const ham    = document.getElementById('ham');
+  const drawer = document.getElementById('drawer');
+
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    drawer.classList.toggle('open');
+  });
+
+  function closeDrawer() {
+    ham.classList.remove('open');
+    drawer.classList.remove('open');
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!navbar.contains(e.target) && !drawer.contains(e.target)) closeDrawer();
+  });
+
+  /* ── Smooth scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({
+          top: target.getBoundingClientRect().top + window.scrollY - 72,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  /* ── Scroll reveal (IntersectionObserver) ── */
+  const revEls = document.querySelectorAll('.reveal, .reveal-l, .reveal-r');
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) en.target.classList.add('in');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+  revEls.forEach(el => revObs.observe(el));
+
+  /* ── Mock bar animation ── */
+  const bars = document.querySelectorAll('.mb-fill');
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const el = en.target;
+        const w  = el.style.width;
+        el.style.width = '0';
+        requestAnimationFrame(() => {
+          setTimeout(() => { el.style.width = w; }, 120);
+        });
+        barObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  bars.forEach(b => barObs.observe(b));
+
+  /* ── Modal ── */
+  const overlay = document.getElementById('overlay');
+  const mForm   = document.getElementById('mForm');
+  const mOk     = document.getElementById('mOk');
+  const fBtn    = document.getElementById('fBtn');
+
+  function openModal() {
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // reset
+    mForm.style.display = 'block';
+    mOk.classList.remove('show');
+    fBtn.disabled = false;
+    fBtn.innerHTML = '<i class="fa-solid fa-rocket"></i> Registrarse ahora';
+  }
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeOnBg(e) {
+    if (e.target === overlay) closeModal();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  function handleReg(e) {
+    e.preventDefault();
+    fBtn.disabled = true;
+    fBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registrando…';
+
+    setTimeout(() => {
+      mForm.style.display = 'none';
+      mOk.classList.add('show');
+    }, 1100);
+  }
+
+  /* ── Trigger reveals already in viewport on load ── */
+  window.addEventListener('load', () => {
+    revEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('in');
+    });
+  });
+</script>
+
+</body>
+</html>
